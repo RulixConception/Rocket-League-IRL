@@ -1,0 +1,17 @@
+@font-face {
+    font-family: 'Rocket League Font';
+    src: url('../Downloads/Bourgeois-Book.woff2') format('woff2');
+}
+
+html {
+    font-family: 'Orbitron', sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    color: white;
+    background-color: black;
+}
+
+#root {
+    display: flex;
+    margin: 0;
+}

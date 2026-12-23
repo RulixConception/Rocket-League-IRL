@@ -1,0 +1,105 @@
+@mixin score($content) {
+    --offset: 6.5%;
+    --effect-offset-x: 9px;
+    --effect-offset-y: 6px;
+    --skew: 5deg;
+
+    font-size: 80px;
+    text-align: center;
+    user-select: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    > span {
+        opacity: 0.25;
+        position: absolute;
+        transform: translateX(var(--effect-offset-x)) translateY(var(--effect-offset-y));
+    }
+}
+
+.timer {
+    position: relative;
+    margin: 0 auto;
+    width: 700px;
+    height: 180px;
+    display: grid;
+    grid-template-columns: 1fr 2.3fr 1.1fr;
+
+    .time {
+        margin: 25px auto auto auto;
+        font-size: 85px;
+
+        &.prolongation {
+            color: orange;
+        }
+
+        &.paused {
+            animation: blink 1s infinite;
+            
+            @keyframes blink {
+                0%,
+                100% {
+                    opacity: 0;
+                }
+                50% {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    > img {
+        position: absolute;
+        z-index: -1;
+        width: 100%;
+        transform: scale(1.1);
+        margin-top: -28px;
+    }
+
+    > .blue {
+        @include score('1');
+        transform: skew(var(--skew), calc(var(--skew) * -1));
+        grid-column: 1;
+    }
+
+    > .orange {
+        @include score('5');
+        transform: skew(calc(var(--skew) * -1), var(--skew));
+        grid-column: 3;
+    }
+
+    .winner {
+        text-align: center;
+        margin: 30px auto auto auto;
+        font-size: 40px;
+        grid-column: 2;
+
+        > .orange {
+            color: #d27143;
+            text-shadow: 0 0 10px #8b4a2c;
+            font-weight: 700;
+        }
+        > .blue {
+            color: #3965e0;
+            text-shadow: 0 0 10px #254497;
+            font-weight: 700;
+        }
+    }
+
+    .welcome {
+        display: flex;
+        flex-flow: column;
+        align-items: center;
+        text-align: center;
+        margin: 18px auto auto auto;
+        font-size: 24px;
+        color: rgba(255, 255, 255, 0.8);
+
+        > img {
+            width: 70%;
+        }
+    }
+}
